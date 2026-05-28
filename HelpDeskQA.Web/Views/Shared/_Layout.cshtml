@@ -1,0 +1,180 @@
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SoporteLab</title>
+
+    <link rel="icon" type="image/x-icon" href="~/logo1.ico" />
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HelpDeskQA.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var usuarioNombre = Context.Session.GetString("UsuarioNombre");
+        var usuarioRol = Context.Session.GetString("UsuarioRol");
+        var estaLogueado = !string.IsNullOrWhiteSpace(usuarioNombre);
+
+        var esUsuario = usuarioRol == "Solicitante";
+        var esAdministrador = usuarioRol == "Administrador" || usuarioRol == "Tecnico";
+
+        string iniciales = "U";
+
+        if (!string.IsNullOrWhiteSpace(usuarioNombre))
+        {
+            var partes = usuarioNombre.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+
+            if (partes.Length >= 2)
+            {
+                iniciales = $"{partes[0][0]}{partes[1][0]}".ToUpper();
+            }
+            else
+            {
+                iniciales = usuarioNombre.Substring(0, 1).ToUpper();
+            }
+        }
+
+        string rolVisual = esAdministrador ? "Administrador" : "Usuario";
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark app-navbar shadow-sm">
+            <div class="container-fluid px-3 px-md-5">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <img src="~/logo1.ico" alt="Logo SoporteLab" class="app-logo" />
+                    <span>SoporteLab</span>
+                </a>
+
+                @if (estaLogueado)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar" aria-expanded="false" aria-label="Menú de navegación">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+                        <ul class="navbar-nav me-auto mt-3 mt-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                    Inicio
+                                </a>
+                            </li>
+
+                            @if (esUsuario)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Incidencias" asp-action="Create">
+                                        Reportar incidencia
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Incidencias" asp-action="MisIncidencias">
+                                        Mis incidencias
+                                    </a>
+                                </li>
+                            }
+
+                            @if (esAdministrador)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Incidencias" asp-action="Index">
+                                        Administrar incidencias
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Reportes" asp-action="Index">
+                                        Reportes
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                        <button id="themeToggle" class="btn btn-sm btn-outline-light me-lg-3 mb-2 mb-lg-0" type="button">
+                            🌙 Modo oscuro
+                        </button>
+                        <div class="user-area mt-3 mt-lg-0 dropdown">
+                            <button class="user-menu-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="user-avatar">
+                                    @iniciales
+                                </div>
+
+                                <div class="user-info">
+                                    <span class="user-name">@usuarioNombre</span>
+                                    <span class="user-role">@rolVisual</span>
+                                </div>
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li>
+                                    <span class="dropdown-item-text">
+                                        <strong>@usuarioNombre</strong><br />
+                                        <small class="text-muted">@rolVisual</small>
+                                    </span>
+                                </li>
+
+                                <li><hr class="dropdown-divider" /></li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger" asp-controller="Cuenta" asp-action="Logout">
+                                        Cerrar sesión
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-fluid px-3 px-md-5 py-4 app-content">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer mt-5">
+        <div class="container-fluid px-3 px-md-5 text-center">
+            <span>© 2026 - SoporteLab | Gestión inteligente de incidencias técnicas en laboratorios</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+            const themeToggle = document.getElementById("themeToggle");
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                if (themeToggle) {
+                    themeToggle.textContent = "☀️ Modo claro";
+                }
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", function () {
+                    document.body.classList.toggle("dark-mode");
+
+                    if (document.body.classList.contains("dark-mode")) {
+                        localStorage.setItem("theme", "dark");
+                        themeToggle.textContent = "☀️ Modo claro";
+                    } else {
+                        localStorage.setItem("theme", "light");
+                        themeToggle.textContent = "🌙 Modo oscuro";
+                    }
+                });
+            }
+    </script>
+
+</body>
+</html>

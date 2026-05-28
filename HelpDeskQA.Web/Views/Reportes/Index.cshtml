@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h1>Reportes básicos de incidencias</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Total</h5>
+                <h2>@ViewBag.Total</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Incidencias por estado</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Estado</th>
+            <th>Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Pendiente</td>
+            <td>@ViewBag.Pendientes</td>
+        </tr>
+        <tr>
+            <td>En proceso</td>
+            <td>@ViewBag.EnProceso</td>
+        </tr>
+        <tr>
+            <td>Resuelta</td>
+            <td>@ViewBag.Resueltas</td>
+        </tr>
+        <tr>
+            <td>Cancelada</td>
+            <td>@ViewBag.Canceladas</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Incidencias por prioridad</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Prioridad</th>
+            <th>Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Baja</td>
+            <td>@ViewBag.Baja</td>
+        </tr>
+        <tr>
+            <td>Media</td>
+            <td>@ViewBag.Media</td>
+        </tr>
+        <tr>
+            <td>Alta</td>
+            <td>@ViewBag.Alta</td>
+        </tr>
+        <tr>
+            <td>Crítica</td>
+            <td>@ViewBag.Critica</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Incidencias por categoría</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Red</td><td>@ViewBag.Red</td></tr>
+        <tr><td>Hardware</td><td>@ViewBag.Hardware</td></tr>
+        <tr><td>Software</td><td>@ViewBag.Software</td></tr>
+        <tr><td>Servidor</td><td>@ViewBag.Servidor</td></tr>
+        <tr><td>Impresora</td><td>@ViewBag.Impresora</td></tr>
+        <tr><td>Sistema académico</td><td>@ViewBag.SistemaAcademico</td></tr>
+        <tr><td>Seguridad</td><td>@ViewBag.Seguridad</td></tr>
+        <tr><td>Otro</td><td>@ViewBag.Otro</td></tr>
+    </tbody>
+</table>
+
+<a asp-controller="Incidencias" asp-action="Index" class="btn btn-secondary">
+    Volver a incidencias
+</a>

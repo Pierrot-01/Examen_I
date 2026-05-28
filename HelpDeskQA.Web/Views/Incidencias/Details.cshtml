@@ -1,0 +1,176 @@
+﻿@model HelpDeskQA.Domain.Entities.Incidencia
+
+@{
+    ViewData["Title"] = "Detalle de incidencia";
+
+    var usuarioRol = Context.Session.GetString("UsuarioRol");
+    var esAdminOTecnico = usuarioRol == "Administrador" || usuarioRol == "Tecnico";
+    var esSolicitante = usuarioRol == "Solicitante";
+}
+
+<h1>Detalle de incidencia</h1>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="card mb-3 shadow-sm border-0">
+    <div class="card-body">
+        <h4>@Model.Titulo</h4>
+        <hr />
+
+        <dl class="row">
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">@Model.Descripcion</dd>
+
+            <dt class="col-sm-3">Categoría</dt>
+            <dd class="col-sm-9">@Model.Categoria</dd>
+
+            <dt class="col-sm-3">Prioridad</dt>
+            <dd class="col-sm-9">@Model.Prioridad</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">
+                @if (Model.Estado.ToString() == "Pendiente")
+                {
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                }
+                else if (Model.Estado.ToString() == "EnProceso")
+                {
+                    <span class="badge bg-info text-dark">En proceso</span>
+                }
+                else if (Model.Estado.ToString() == "Resuelta")
+                {
+                    <span class="badge bg-success">Resuelta</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Cancelada</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">Ambiente</dt>
+            <dd class="col-sm-9">@Model.Ambiente</dd>
+
+            <dt class="col-sm-3">Usuario solicitante</dt>
+            <dd class="col-sm-9">
+                @(Model.UsuarioSolicitante != null ? Model.UsuarioSolicitante.Nombre : "No registrado")
+            </dd>
+
+            <dt class="col-sm-3">Técnico asignado</dt>
+            <dd class="col-sm-9">
+                @(Model.TecnicoAsignado != null ? Model.TecnicoAsignado.Nombre : "Sin asignar")
+            </dd>
+
+            <dt class="col-sm-3">Solución aplicada</dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrWhiteSpace(Model.SolucionAplicada) ? "Aún no se registra solución." : Model.SolucionAplicada)
+            </dd>
+
+            <dt class="col-sm-3">Fecha de creación</dt>
+            <dd class="col-sm-9">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</dd>
+
+            <dt class="col-sm-3">Fecha de cierre</dt>
+            <dd class="col-sm-9">
+                @(Model.FechaCierre.HasValue ? Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm") : "No cerrada")
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mb-3">
+    @if (esAdminOTecnico)
+    {
+        var estaFinalizada = Model.Estado.ToString() == "Cancelada" || Model.Estado.ToString() == "Resuelta";
+
+        if (!estaFinalizada)
+        {
+            <a asp-action="Atender" asp-route-id="@Model.Id" class="btn btn-primary">
+                Atender
+            </a>
+
+            <a asp-action="RegistrarSolucion" asp-route-id="@Model.Id" class="btn btn-success">
+                Registrar solución
+            </a>
+
+            <form asp-action="Cerrar" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-warning">
+                    Cerrar incidencia
+                </button>
+            </form>
+
+            <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">
+                    Cancelar
+                </button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-secondary">
+                Esta incidencia ya se encuentra finalizada. No se pueden realizar más acciones administrativas.
+            </div>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver al listado
+        </a>
+    }
+    else if (esSolicitante)
+    {
+        <a asp-action="MisIncidencias" class="btn btn-secondary">
+            Volver a mis incidencias
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Cuenta" asp-action="Login" class="btn btn-secondary">
+            Volver al login
+        </a>
+    }
+</div>
+
+<h3>Historial de cambios</h3>
+
+@if (Model.Historial != null && Model.Historial.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Estado anterior</th>
+                    <th>Estado nuevo</th>
+                    <th>Comentario</th>
+                    <th>Fecha de cambio</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model.Historial.OrderByDescending(x => x.FechaCambio))
+                {
+                    <tr>
+                        <td>@h.EstadoAnterior</td>
+                        <td>@h.EstadoNuevo</td>
+                        <td>@h.Comentario</td>
+                        <td>@h.FechaCambio.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No hay cambios registrados en el historial.</p>
+}

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<HelpDeskQA.Domain.Entities.Incidencia>
+
+@{
+    ViewData["Title"] = "Mis incidencias";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold">Mis incidencias</h1>
+        <p class="text-muted mb-0">
+            Aquí puedes consultar las incidencias que reportaste y revisar en qué estado se encuentran.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-success">
+        Reportar nueva incidencia
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Título</th>
+                        <th>Laboratorio</th>
+                        <th>Categoría</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Solución</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.Titulo</td>
+                                <td>@item.Ambiente</td>
+                                <td>@item.Categoria</td>
+                                <td>@item.Prioridad</td>
+                                <td>
+                                    @if (item.Estado.ToString() == "Pendiente")
+                                    {
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    }
+                                    else if (item.Estado.ToString() == "EnProceso")
+                                    {
+                                        <span class="badge bg-info text-dark">En proceso</span>
+                                    }
+                                    else if (item.Estado.ToString() == "Resuelta")
+                                    {
+                                        <span class="badge bg-success">Resuelta</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Cancelada</span>
+                                    }
+                                </td>
+                                <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(item.SolucionAplicada)
+                                        ? "Aún sin solución"
+                                        : item.SolucionAplicada)
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                                        Ver
+                                    </a>
+
+                                    @if (item.Estado.ToString() != "Resuelta" && item.Estado.ToString() != "Cancelada")
+                                    {
+                                        <form asp-action="Cancelar" asp-route-id="@item.Id" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('¿Seguro que deseas cancelar esta incidencia?');">
+                                                Cancelar
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                Aún no has reportado incidencias.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

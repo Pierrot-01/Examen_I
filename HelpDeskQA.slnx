@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="HelpDeskQA.Application/HelpDeskQA.Application.csproj" />
+  <Project Path="HelpDeskQA.Domain/HelpDeskQA.Domain.csproj" />
+  <Project Path="HelpDeskQA.Infrastructure/HelpDeskQA.Infrastructure.csproj" />
+  <Project Path="HelpDeskQA.Tests/HelpDeskQA.Tests.csproj" Id="1e0a8640-fde4-4772-a30b-b788952195c0" />
+  <Project Path="HelpDeskQA.Web/HelpDeskQA.Web.csproj" />
+</Solution>

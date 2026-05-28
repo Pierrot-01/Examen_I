@@ -1,0 +1,332 @@
+﻿@model HelpDeskQA.Web.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
+
+    var usuarioRol = Context.Session.GetString("UsuarioRol");
+    var usuarioNombre = Context.Session.GetString("UsuarioNombre");
+
+    var esSolicitante = usuarioRol == "Solicitante";
+    var esAdminOTecnico = usuarioRol == "Administrador" || usuarioRol == "Tecnico";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold">Bienvenido, @usuarioNombre</h1>
+    <p class="text-muted">
+        SoporteLab permite registrar, clasificar y realizar seguimiento de incidencias técnicas en laboratorios académicos.
+    </p>
+</div>
+
+@if (esSolicitante)
+{
+    <div class="row g-4">
+        <div class="col-12 col-lg-6">
+            <div class="card home-card h-100">
+                <div class="card-header bg-success text-white">
+                    Portal del usuario solicitante
+                </div>
+
+                <div class="card-body">
+                    <p class="text-muted">
+                        Desde este espacio puedes reportar incidencias técnicas y consultar el estado de las solicitudes que registraste.
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Incidencias" asp-action="Create" class="btn btn-success">
+                            Reportar nueva incidencia
+                        </a>
+
+                        <a asp-controller="Incidencias" asp-action="MisIncidencias" class="btn btn-outline-success">
+                            Ver mis incidencias
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header home-card-header-dark">
+                    Seguimiento de solicitudes
+                </div>
+
+                <div class="card-body">
+                    <p class="text-muted">
+                        Aquí podrás revisar si tu incidencia está pendiente, en proceso, resuelta o cancelada.
+                    </p>
+
+                    <ul class="mb-0">
+                        <li>Ver estado de atención.</li>
+                        <li>Consultar prioridad asignada.</li>
+                        <li>Revisar solución aplicada por soporte.</li>
+                        <li>Consultar fecha de registro y cierre.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-secondary text-white">
+            Incidencias registradas en el sistema
+        </div>
+
+        <div class="card-body">
+            <p class="text-muted">
+                Esta lista es solo informativa. Como usuario solicitante, puedes revisar las incidencias registradas en el sistema, pero no puedes atenderlas ni administrarlas.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Título</th>
+                            <th>Laboratorio</th>
+                            <th>Categoría</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.IncidenciasRegistradas.Any())
+                        {
+                            foreach (var item in Model.IncidenciasRegistradas)
+                            {
+                                <tr>
+                                    <td>@item.Titulo</td>
+                                    <td>@item.Ambiente</td>
+                                    <td>@item.Categoria</td>
+                                    <td>@item.Prioridad</td>
+                                    <td>
+                                        @if (item.Estado.ToString() == "Pendiente")
+                                        {
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        }
+                                        else if (item.Estado.ToString() == "EnProceso")
+                                        {
+                                            <span class="badge bg-info text-dark">En proceso</span>
+                                        }
+                                        else if (item.Estado.ToString() == "Resuelta")
+                                        {
+                                            <span class="badge bg-success">Resuelta</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Cancelada</span>
+                                        }
+                                    </td>
+                                    <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Aún no existen incidencias registradas.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@if (esAdminOTecnico)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a asp-controller="Incidencias" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total de incidencias</h6>
+                        <h2 class="fw-bold text-primary">@Model.TotalIncidencias</h2>
+                        <small>Click para ver listado</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Pendientes</h6>
+                    <h2 class="fw-bold text-warning">@Model.Pendientes</h2>
+                    <small>Incidencias sin atender</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">En proceso</h6>
+                    <h2 class="fw-bold text-info">@Model.EnProceso</h2>
+                    <small>Incidencias en atención</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Resueltas</h6>
+                    <h2 class="fw-bold text-success">@Model.Resueltas</h2>
+                    <small>Incidencias cerradas</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    Incidencias por estado
+                </div>
+                <div class="card-body">
+                    <canvas id="graficoEstados" style="max-height: 260px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    Incidencias por prioridad
+                </div>
+                <div class="card-body">
+                    <canvas id="graficoPrioridades" style="max-height: 260px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+            Técnicos de soporte
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>Técnico</th>
+                            <th>Correo</th>
+                            <th>Incidencias asignadas</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Tecnicos.Any())
+                        {
+                            foreach (var tecnico in Model.Tecnicos)
+                            {
+                                <tr>
+                                    <td>@tecnico.Nombre</td>
+                                    <td>@tecnico.Correo</td>
+                                    <td>@tecnico.IncidenciasAsignadas</td>
+                                    <td>
+                                        @if (tecnico.Activo)
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">
+                                    No hay técnicos registrados.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <a asp-controller="Incidencias" asp-action="Index" class="btn btn-primary w-100 p-3">
+                Administrar incidencias
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <a asp-controller="Reportes" asp-action="Index" class="btn btn-outline-primary w-100 p-3">
+                Ver reportes del sistema
+            </a>
+        </div>
+    </div>
+}
+
+@if (esAdminOTecnico)
+{
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+            const ctxEstados = document.getElementById('graficoEstados');
+
+            new Chart(ctxEstados, {
+            type: 'bar',
+            data: {
+            labels: ['Pendientes', 'En proceso', 'Resueltas', 'Canceladas'],
+            datasets: [{
+            label: 'Cantidad',
+            data: [
+            @Model.Pendientes,
+            @Model.EnProceso,
+            @Model.Resueltas,
+            @Model.Canceladas
+            ]
+            }]
+            },
+            options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+            legend: {
+            display: false
+            }
+            }
+            }
+            });
+
+            const ctxPrioridades = document.getElementById('graficoPrioridades');
+
+            new Chart(ctxPrioridades, {
+            type: 'doughnut',
+            data: {
+            labels: ['Baja', 'Media', 'Alta', 'Crítica'],
+            datasets: [{
+            label: 'Cantidad',
+            data: [
+            @Model.PrioridadBaja,
+            @Model.PrioridadMedia,
+            @Model.PrioridadAlta,
+            @Model.PrioridadCritica
+            ]
+            }]
+            },
+            options: {
+            responsive: true,
+            maintainAspectRatio: false
+            }
+            });
+        </script>
+    }
+}

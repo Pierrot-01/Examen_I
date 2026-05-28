@@ -1,0 +1,74 @@
+﻿@model HelpDeskQA.Application.DTOs.CrearIncidenciaDto
+
+@{
+    ViewData["Title"] = "Registrar incidencia";
+}
+
+<h1 class="fw-bold mb-3">Registrar incidencia</h1>
+
+<p class="text-muted">
+    Completa el formulario para reportar una incidencia técnica. El sistema clasificará automáticamente la categoría y prioridad según la descripción ingresada.
+</p>
+
+<form asp-action="Create" method="post" class="card shadow-sm border-0">
+    <div class="card-body">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Titulo" class="form-label">Tipo de problema reportado</label>
+            <select asp-for="Titulo" class="form-select">
+                <option value="">Seleccione un tipo de problema</option>
+                <option value="Internet / Red">Internet / Red</option>
+                <option value="Computadora / Hardware">Computadora / Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Servidor">Servidor</option>
+                <option value="Impresora">Impresora</option>
+                <option value="Sistema académico">Sistema académico</option>
+                <option value="Seguridad">Seguridad</option>
+                <option value="Otro">Otro</option>
+            </select>
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Descripcion" class="form-label">Descripción del problema</label>
+            <textarea asp-for="Descripcion" class="form-control" rows="5"
+                      placeholder="Describe el problema de forma clara. Ejemplo: No hay internet en el laboratorio 2 y varios estudiantes no pueden continuar la práctica."></textarea>
+            <small class="text-muted">
+                La descripción ayuda al sistema a clasificar automáticamente la categoría y prioridad.
+            </small>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Ambiente" class="form-label">Laboratorio afectado</label>
+            <select asp-for="Ambiente" class="form-select">
+                <option value="">Seleccione un laboratorio</option>
+                <option value="Laboratorio 1">Laboratorio 1</option>
+                <option value="Laboratorio 2">Laboratorio 2</option>
+                <option value="Laboratorio 3">Laboratorio 3</option>
+                <option value="Laboratorio 4">Laboratorio 4</option>
+                <option value="Laboratorio 5">Laboratorio 5</option>
+            </select>
+            <span asp-validation-for="Ambiente" class="text-danger"></span>
+        </div>
+
+        <input type="hidden" asp-for="UsuarioSolicitanteId" />
+
+        <div class="alert alert-info">
+            <strong>Nota:</strong> La categoría y prioridad serán asignadas automáticamente por el sistema según la descripción.
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-success">
+                Guardar incidencia
+            </button>
+
+            <a asp-action="MisIncidencias" class="btn btn-secondary">
+                Volver
+            </a>
+        </div>
+    </div>
+</form>

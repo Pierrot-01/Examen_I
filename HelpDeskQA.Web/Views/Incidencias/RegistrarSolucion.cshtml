@@ -1,0 +1,25 @@
+﻿@model HelpDeskQA.Application.DTOs.RegistrarSolucionDto
+
+@{
+    ViewData["Title"] = "Registrar solución";
+}
+
+<h1>Registrar solución</h1>
+
+<form asp-action="RegistrarSolucion" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="IncidenciaId" />
+    <input type="hidden" asp-for="UsuarioResponsableId" />
+
+    <div class="form-group mb-3">
+        <label asp-for="SolucionAplicada">Solución aplicada</label>
+        <textarea asp-for="SolucionAplicada" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="SolucionAplicada" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar solución</button>
+    <a asp-action="Details" asp-route-id="@Model.IncidenciaId" class="btn btn-secondary">Volver</a>
+</form>

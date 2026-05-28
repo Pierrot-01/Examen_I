@@ -1,0 +1,683 @@
+/* =========================================================
+   SOPORTELAB - ESTILOS GENERALES
+   ========================================================= */
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    min-height: 100vh;
+    background: #f8fafc;
+    color: #111827;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app-content {
+    min-height: calc(100vh - 140px);
+}
+
+.app-footer {
+    background: #111827;
+    color: #d1d5db;
+    padding: 16px 0;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   NAVBAR / LOGO
+   ========================================================= */
+
+.app-navbar {
+    background: linear-gradient(90deg, #111827, #1f2937);
+}
+
+.navbar-brand {
+    letter-spacing: 0.4px;
+}
+
+    .navbar-brand span {
+        font-size: 1.1rem;
+    }
+
+.app-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 2px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: #93c5fd !important;
+    }
+
+
+/* =========================================================
+   ÁREA DE USUARIO
+   ========================================================= */
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0;
+}
+
+    .user-menu-button::after {
+        margin-left: 4px;
+        color: #d1d5db;
+    }
+
+    .user-menu-button:hover .user-name {
+        color: #93c5fd;
+    }
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.user-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-role {
+    color: #d1d5db;
+    font-size: 12px;
+}
+
+.dropdown-menu {
+    border-radius: 10px;
+    border: none;
+    min-width: 210px;
+}
+
+.dropdown-item {
+    font-size: 14px;
+}
+
+    .dropdown-item:hover {
+        background: #f3f4f6;
+    }
+
+.dropdown-item-text {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   COMPONENTES GENERALES
+   ========================================================= */
+
+.card {
+    border-radius: 12px;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   CARDS DEL HOME
+   ========================================================= */
+
+.home-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+    .home-card .card-header {
+        font-weight: 700;
+        padding: 12px 16px;
+    }
+
+    .home-card .card-body {
+        padding: 18px 20px;
+    }
+
+.home-section {
+    margin-top: 24px;
+}
+
+    .home-section:first-of-type {
+        margin-top: 0;
+    }
+
+
+/* =========================================================
+   RESPONSIVE NAVBAR - TABLET / CELULAR
+   ========================================================= */
+
+@media (max-width: 991px) {
+    .app-navbar {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .app-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        padding: 3px;
+    }
+
+    .navbar-toggler {
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .navbar-collapse {
+        margin-top: 14px;
+        padding: 14px;
+        background: rgba(15, 23, 42, 0.98);
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .navbar-nav {
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 15px !important;
+        font-weight: 600;
+        padding: 10px 12px !important;
+        border-radius: 10px;
+        color: #e5e7eb !important;
+    }
+
+        .nav-link:hover {
+            background: rgba(37, 99, 235, 0.18);
+            color: #ffffff !important;
+        }
+
+    .user-area {
+        width: 100%;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 12px;
+        margin-top: 8px;
+    }
+
+    .user-menu-button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 10px 12px;
+        color: #ffffff;
+        text-align: left;
+    }
+
+    .user-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .user-name {
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-role {
+        font-size: 12px;
+        color: #cbd5e1;
+    }
+
+    .dropdown-menu {
+        width: 100%;
+        margin-top: 8px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .navbar-brand span {
+        font-size: 1.25rem;
+    }
+
+    .app-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar-collapse {
+        padding: 12px;
+    }
+
+    .nav-link {
+        font-size: 14px !important;
+        padding: 9px 10px !important;
+    }
+
+    .user-menu-button {
+        padding: 9px 10px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .user-name {
+        font-size: 13px;
+    }
+
+    .user-role {
+        font-size: 12px;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+
+/* =========================================================
+   MODO OSCURO
+   ========================================================= */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+    body.dark-mode .app-content {
+        background: #0f172a;
+    }
+
+    body.dark-mode .card {
+        background: #1e293b;
+        color: #e5e7eb;
+        border-color: #334155;
+    }
+
+    body.dark-mode .card-body {
+        background-color: #1e293b;
+    }
+
+    body.dark-mode .card-header {
+        border-bottom-color: #334155;
+    }
+
+        body.dark-mode .card-header.bg-secondary {
+            background-color: #475569 !important;
+        }
+
+        body.dark-mode .card-header.bg-dark {
+            background-color: #111827 !important;
+        }
+
+        body.dark-mode .card-header.bg-success {
+            background-color: #15803d !important;
+        }
+
+    body.dark-mode .text-muted {
+        color: #cbd5e1 !important;
+    }
+
+    body.dark-mode a {
+        color: #93c5fd;
+    }
+
+
+    /* =========================================================
+   MODO OSCURO - HOME CARDS
+   ========================================================= */
+
+    body.dark-mode .home-card {
+        background-color: #1e293b;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+        body.dark-mode .home-card .card-body {
+            background-color: #1e293b;
+            color: #e5e7eb;
+        }
+
+        body.dark-mode .home-card .card-header.bg-dark {
+            background-color: #0f172a !important;
+            color: #ffffff;
+        }
+
+        body.dark-mode .home-card .card-header.bg-success {
+            background-color: #15803d !important;
+            color: #ffffff;
+        }
+
+        body.dark-mode .home-card .card-header.bg-secondary {
+            background-color: #475569 !important;
+            color: #ffffff;
+        }
+
+        body.dark-mode .home-card p,
+        body.dark-mode .home-card li {
+            color: #e5e7eb;
+        }
+
+        body.dark-mode .home-card ul {
+            margin-bottom: 0;
+        }
+
+
+    /* =========================================================
+   MODO OSCURO - TABLAS
+   ========================================================= */
+
+    body.dark-mode .table {
+        --bs-table-color: #e5e7eb;
+        --bs-table-bg: #1e293b;
+        --bs-table-border-color: #334155;
+        --bs-table-striped-bg: #263244;
+        --bs-table-striped-color: #e5e7eb;
+        --bs-table-hover-bg: #334155;
+        --bs-table-hover-color: #ffffff;
+        color: #e5e7eb;
+        border-color: #334155;
+    }
+
+        body.dark-mode .table thead,
+        body.dark-mode .table-dark {
+            --bs-table-bg: #111827;
+            --bs-table-color: #ffffff;
+            background-color: #111827 !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .table tbody tr,
+        body.dark-mode .table tbody td,
+        body.dark-mode .table tbody th {
+            background-color: transparent !important;
+            color: #e5e7eb !important;
+            border-color: #334155 !important;
+        }
+
+    body.dark-mode .table-striped tbody tr:nth-of-type(odd) td {
+        background-color: #243044 !important;
+    }
+
+    body.dark-mode .table-striped tbody tr:nth-of-type(even) td {
+        background-color: #1e293b !important;
+    }
+
+
+    /* =========================================================
+   MODO OSCURO - FORMULARIOS
+   ========================================================= */
+
+    body.dark-mode .form-control,
+    body.dark-mode .form-select,
+    body.dark-mode textarea {
+        background-color: #111827;
+        color: #e5e7eb;
+        border-color: #475569;
+    }
+
+        body.dark-mode .form-control::placeholder,
+        body.dark-mode textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .form-control:focus,
+        body.dark-mode .form-select:focus,
+        body.dark-mode textarea:focus {
+            background-color: #111827;
+            color: #ffffff;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.25);
+        }
+
+
+    /* =========================================================
+   MODO OSCURO - DROPDOWN
+   ========================================================= */
+
+    body.dark-mode .dropdown-menu {
+        background-color: #1e293b;
+        color: #e5e7eb;
+    }
+
+    body.dark-mode .dropdown-item,
+    body.dark-mode .dropdown-item-text {
+        color: #e5e7eb;
+    }
+
+        body.dark-mode .dropdown-item:hover {
+            background-color: #334155;
+        }
+
+
+    /* =========================================================
+   MODO OSCURO - ALERTAS
+   ========================================================= */
+
+    body.dark-mode .alert-secondary {
+        background-color: #334155;
+        color: #e5e7eb;
+        border-color: #475569;
+    }
+
+    body.dark-mode .alert-info {
+        background-color: #1e3a8a;
+        color: #dbeafe;
+        border-color: #2563eb;
+    }
+
+
+    /* =========================================================
+   MODO OSCURO - BOTONES
+   ========================================================= */
+
+    body.dark-mode .btn-info {
+        background-color: #06b6d4 !important;
+        border-color: #06b6d4 !important;
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+        body.dark-mode .btn-info:hover {
+            background-color: #0891b2 !important;
+            border-color: #0891b2 !important;
+            color: #ffffff !important;
+        }
+
+    body.dark-mode .btn-primary {
+        background-color: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+        body.dark-mode .btn-primary:hover {
+            background-color: #1d4ed8 !important;
+            border-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+
+    body.dark-mode .btn-success {
+        background-color: #16a34a !important;
+        border-color: #16a34a !important;
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+        body.dark-mode .btn-success:hover {
+            background-color: #15803d !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+
+    body.dark-mode .btn-warning {
+        background-color: #facc15 !important;
+        border-color: #facc15 !important;
+        color: #111827 !important;
+        font-weight: 600;
+    }
+
+    body.dark-mode .btn-danger {
+        background-color: #dc2626 !important;
+        border-color: #dc2626 !important;
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+    body.dark-mode .btn-secondary {
+        background-color: #64748b !important;
+        border-color: #64748b !important;
+        color: #ffffff !important;        font-weight: 600;
+    }
+
+    body.dark-mode .btn-outline-success {
+        color: #86efac;
+        border-color: #22c55e;
+    }
+
+    body.dark-mode .btn-outline-primary {
+        color: #93c5fd;
+        border-color: #3b82f6;
+    }
+
+
+    /* =========================================================
+   BADGES
+   ========================================================= */
+
+    body.dark-mode .badge.bg-warning {
+        color: #111827 !important;
+    }
+/* ===== FIX FINAL HOME CARDS MODO CLARO / OSCURO ===== */
+
+.home-card {
+    border: none !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+    background: #ffffff !important;
+}
+
+    .home-card .card-header {
+        padding: 12px 16px !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .home-card .card-body {
+        padding: 18px 20px !important;
+        background: #ffffff !important;
+    }
+
+.home-card-header-dark {
+    background: #1f2937 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .home-card {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25) !important;
+}
+
+    body.dark-mode .home-card .card-body {
+        background: #1e293b !important;
+        color: #e5e7eb !important;
+    }
+
+body.dark-mode .home-card-header-dark {
+    background: #111827 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-mode .home-card p,
+body.dark-mode .home-card li {
+    color: #e5e7eb !important;
+}
+
+body.dark-mode .home-card .text-muted {
+    color: #cbd5e1 !important;
+}

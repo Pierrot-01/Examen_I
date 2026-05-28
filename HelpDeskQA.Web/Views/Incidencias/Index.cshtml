@@ -1,0 +1,229 @@
+﻿@model IEnumerable<HelpDeskQA.Domain.Entities.Incidencia>
+
+@{
+    ViewData["Title"] = "Listado de incidencias";
+
+    var usuarioRol = Context.Session.GetString("UsuarioRol");
+    var esAdminOTecnico = usuarioRol == "Administrador" || usuarioRol == "Tecnico";
+
+    var total = Model.Count();
+    var pendientes = Model.Count(i => i.Estado.ToString() == "Pendiente");
+    var enProceso = Model.Count(i => i.Estado.ToString() == "EnProceso");
+    var resueltas = Model.Count(i => i.Estado.ToString() == "Resuelta");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold">Listado de incidencias</h1>
+        <p class="text-muted mb-0">
+            Consulta, filtra y administra las incidencias técnicas registradas.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Registrar nueva incidencia
+    </a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total</h6>
+                <h3 class="fw-bold text-primary">@total</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Pendientes</h6>
+                <h3 class="fw-bold text-warning">@pendientes</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">En proceso</h6>
+                <h3 class="fw-bold text-info">@enProceso</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Resueltas</h6>
+                <h3 class="fw-bold text-success">@resueltas</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Index" method="get" class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h5 class="mb-3">Filtrar incidencias</h5>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-3">
+                <label class="form-label">Buscar</label>
+                <input type="text" name="buscar" value="@ViewBag.Buscar" class="form-control"
+                       placeholder="Título, descripción o ambiente" />
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="EnProceso">En proceso</option>
+                    <option value="Resuelta">Resuelta</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label">Prioridad</label>
+                <select name="prioridad" class="form-select">
+                    <option value="">Todas</option>
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Critica">Crítica</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label">Categoría</label>
+                <select name="categoria" class="form-select">
+                    <option value="">Todas</option>
+                    <option value="Red">Red</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Servidor">Servidor</option>
+                    <option value="Impresora">Impresora</option>
+                    <option value="SistemaAcademico">Sistema académico</option>
+                    <option value="Seguridad">Seguridad</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                Aplicar filtros
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Limpiar
+            </a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h5 class="mb-3">Resultados</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Título</th>
+                        <th>Categoría</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Ambiente</th>
+                        <th>Fecha de creación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="fw-semibold">@item.Titulo</td>
+                                <td>@item.Categoria</td>
+                                <td>
+                                    @if (item.Prioridad.ToString() == "Critica")
+                                    {
+                                        <span class="badge bg-danger">Crítica</span>
+                                    }
+                                    else if (item.Prioridad.ToString() == "Alta")
+                                    {
+                                        <span class="badge bg-warning text-dark">Alta</span>
+                                    }
+                                    else if (item.Prioridad.ToString() == "Media")
+                                    {
+                                        <span class="badge bg-info text-dark">Media</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Baja</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.Estado.ToString() == "Pendiente")
+                                    {
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    }
+                                    else if (item.Estado.ToString() == "EnProceso")
+                                    {
+                                        <span class="badge bg-info text-dark">En proceso</span>
+                                    }
+                                    else if (item.Estado.ToString() == "Resuelta")
+                                    {
+                                        <span class="badge bg-success">Resuelta</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Cancelada</span>
+                                    }
+                                </td>
+                                <td>@item.Ambiente</td>
+                                <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                                        Ver detalle
+                                    </a>
+
+                                    @if (esAdminOTecnico &&
+                                         item.Estado.ToString() != "Cancelada" &&
+                                         item.Estado.ToString() != "Resuelta")
+                                    {
+                                        <a asp-action="Atender" asp-route-id="@item.Id" class="btn btn-primary btn-sm">
+                                            Atender
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                No existen incidencias registradas con los filtros aplicados.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
